@@ -8,6 +8,7 @@ body {
     background-image: radial-gradient(circle at 50% 50%, #3e9c45, #4caf50);
 }
 
+/* Card table container */
 .card-table {
     width: 80%;
     height: 80%;
@@ -20,6 +21,7 @@ body {
     align-items: center;
 }
 
+/* Decorative dashed inner border */
 .card-table::before {
     content: '';
     position: absolute;
@@ -29,26 +31,61 @@ body {
     bottom: 10px;
     border: 1px dashed #fff;
     border-radius: 10px;
-    z-index: -1;
+    z-index: 0;
 }
 
+/* Title */
 h1 {
     color: white;
     text-align: center;
-    font-family: 'Arial', sans-serif;
+    font-family: Arial, sans-serif;
     position: absolute;
     top: 20px;
     width: 100%;
+    z-index: 5;
 }
 
+/* Card base styling */
 .card {
     width: 150px;
     height: 200px;
-    perspective: 1000px; /* Perspective for 3D effect */
-    margin: 20px;
-    display: inline-block;
+    perspective: 1000px;
+    position: absolute;
+    transition: all 0.4s ease; /* smooth animation */
+    cursor: pointer;
 }
 
+/* Default stacked positions */
+#card1 {
+    left: 47%;
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 2;
+}
+
+#card2 {
+    left: 50%;
+    transform: translateX(-50%) rotate(5deg);
+    z-index: 1;
+}
+
+/* Flare out when hovering over table */
+.card-table:hover #card1 {
+    left: 40%;
+    transform: translateX(-50%) rotate(-20deg);
+}
+
+.card-table:hover #card2 {
+    left: 60%;
+    transform: translateX(-50%) rotate(20deg);
+}
+
+/* Individual hover pop effect */
+.card:hover {
+    transform: translateX(-50%) rotate(0deg) scale(1.1);
+    z-index: 10;
+}
+
+/* Inner flip animation */
 .card-inner {
     position: relative;
     width: 100%;
@@ -62,25 +99,25 @@ h1 {
     position: absolute;
     width: 100%;
     height: 100%;
-    backface-visibility: hidden; /* Hide back when facing away */
+    backface-visibility: hidden;
     border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden; /* Hide any overflow from images */
+    overflow: hidden;
 }
 
 .card-front img,
 .card-back img {
-    width: 100%; /* Ensure the image fills the card */
-    height: 100%; /* Ensure the image fills the card */
-    object-fit: cover; /* Maintain aspect ratio and cover the card area */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .card-back {
-    transform: rotateY(180deg); /* Rotate back */
+    transform: rotateY(180deg);
 }
 
 .card.flipped .card-inner {
-    transform: rotateY(180deg); /* Flip on click */
+    transform: rotateY(180deg);
 }
