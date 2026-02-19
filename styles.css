@@ -62,22 +62,22 @@ h1 {
     position: absolute;
     width: 100%;
     height: 100%;
-    backface-visibility: hidden; /* Hide the back when facing away */
+    backface-visibility: hidden; /* Hide back when facing away */
     border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 24px;
-    color: white;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    overflow: hidden; /* Hide any overflow from images */
 }
 
-.card-front {
-    background-color: #007bff; /* Front color */
+.card-front img,
+.card-back img {
+    width: 100%; /* Ensure the image fills the card */
+    height: 100%; /* Ensure the image fills the card */
+    object-fit: cover; /* Maintain aspect ratio and cover the card area */
 }
 
 .card-back {
-    background-color: #dc3545; /* Back color */
     transform: rotateY(180deg); /* Rotate back */
 }
 
